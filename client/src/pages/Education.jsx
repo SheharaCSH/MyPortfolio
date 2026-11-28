@@ -1,5 +1,6 @@
 // Education page: renders each qualification (dates, credential, institution) from content.js.
 import { education } from "../data/content.js";
+import ManageList, { entryFields } from "../components/ManageList.jsx";
 
 export default function Education() {
   return (
@@ -22,6 +23,11 @@ export default function Education() {
             </li>
           ))}
         </ol>
+        <ManageList
+        heading="Qualifications (database)"
+        endpoint="/api/qualifications"
+        fields={entryFields}
+        />
       </div>
     </div>
   );

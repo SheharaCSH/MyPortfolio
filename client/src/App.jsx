@@ -1,4 +1,3 @@
-// Root component: shared Navbar/Footer around the route table for the six pages.
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
@@ -8,11 +7,15 @@ import Projects from "./pages/Projects.jsx";
 import Education from "./pages/Education.jsx";
 import Services from "./pages/Services.jsx";
 import Contact from "./pages/Contact.jsx";
+import SignIn from "./pages/SignIn.jsx";
+import SignUp from "./pages/SignUp.jsx";
+import { AuthProvider } from "./AuthContext.jsx";
 import "./pages/pages.css";
+import Messages from "./pages/Messages.jsx";
 
 export default function App() {
   return (
-    <>
+    <AuthProvider>
       <Navbar />
       <main>
         <Routes>
@@ -22,9 +25,12 @@ export default function App() {
           <Route path="/education" element={<Education />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/messages" element={<Messages />} />
         </Routes>
       </main>
       <Footer />
-    </>
+    </AuthProvider>
   );
 }

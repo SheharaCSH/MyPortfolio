@@ -1,5 +1,7 @@
-// Projects page: one card per project (image, role, description, tags, link) from content.js.
+// Projects page: one card per project (image, role, description, tags, link) from content.js,
+// plus a database-backed list that the admin can add to, edit, and delete from.
 import { projects } from "../data/content.js";
+import ManageList, { entryFields } from "../components/ManageList.jsx";
 
 export default function Projects() {
   return (
@@ -57,6 +59,12 @@ export default function Projects() {
             </article>
           ))}
         </div>
+
+        <ManageList
+          heading="Projects (database)"
+          endpoint="/api/projects"
+          fields={entryFields}
+        />
       </div>
     </div>
   );

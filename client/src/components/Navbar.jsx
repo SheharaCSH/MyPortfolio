@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../AuthContext.jsx";
+import { request } from "../api.js";
 import Logo from "./Logo.jsx";
 import { navLinks } from "../data/content.js";
 import "./Navbar.css";
@@ -10,6 +12,20 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const { user, isAdmin, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    try {
+      await request("/auth/signout");
+    } catch {
+      // ignore: we clear the local login either way
+    }
+    signOut();
+    closeMenu();
+    navigate("/");
+  };
 
   return (
     <header className="navbar">
@@ -44,6 +60,30 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+                 {isAdmin && (
+         <NavLink to="/messages" onClick={closeMenu} className="nav-link">
+           Messages
+         </NavLink>
+       )}
+                    {user ? (
+            <button
+              type="button"
+              className="nav-link"
+              onClick={handleSignOut}
+              style={{ background: "none", border: "none", cursor: "pointer", font: "inherit" }}
+            >
+              Sign Out ({user.name})
+            </button>
+          ) : (
+            <>
+              <NavLink to="/signin" onClick={closeMenu} className="nav-link">
+                Sign In
+              </NavLink>
+              <NavLink to="/signup" onClick={closeMenu} className="nav-link">
+                Sign Up
+              </NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { profile } from "../data/content.js";
+import { request } from "../api.js";
 
 const emptyForm = {
   firstName: "",
@@ -14,6 +15,7 @@ const emptyForm = {
 export default function Contact() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState(emptyForm);
+  const [error, setError] = useState("");
 
   // Update a single field in state as the user types.
   const handleChange = (event) => {
@@ -24,10 +26,24 @@ export default function Contact() {
   // Capture the submitted message, then send the visitor back to the
   // Home page. This does not call a backend yet — swap this handler
   // for a real API/email request when the site is wired up to one.
-  const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log("Contact form submission:", formData);
-    navigate("/", { state: { messageSent: true } });
+    setError("");
+    try {
+      await request("/api/contacts", {
+        method: "POST",
+        body: {
+          firstname: formData.firstName,
+          lastname: formData.lastName,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        },
+      });
+      navigate("/", { state: { messageSent: true } });
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -116,7 +132,7 @@ export default function Contact() {
               onChange={handleChange}
             />
           </div>
-
+                    {error && <p style={{ color: "crimson" }}>{error}</p>}
           <button type="submit" className="btn btn-primary">
             Send message
           </button>

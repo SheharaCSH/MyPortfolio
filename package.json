@@ -16,23 +16,24 @@
     "mongodb": "^7.2.0",
     "mongoose": "^9.6.3"
   },
-  "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
-    "@babel/preset-react": "^8.0.1",
-    "babel-loader": "^10.1.1",
+  
+    "devDependencies": {
     "nodemon": "^3.1.14"
   },
+
   "scripts": {
-    "dev": "concurrently \"vite\" \"nodemon --watch ../server.js --watch ../server --watch ../config ../server.js\"",    
-    "build": "vite build",
-    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "dev": "concurrently \"vite\" \"nodemon --watch ../server.js --watch ../server --watch ../config ../server.js\"",
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "node server.js",
+    "test": "npm test --prefix client"
   },
   "name": "mern_skeleton",
   "version": "1.0.0",
   "type": "module",
   "main": "index.js",
   "author": "Blessing",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
 }

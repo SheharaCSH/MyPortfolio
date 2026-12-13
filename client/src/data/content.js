@@ -8,8 +8,7 @@
 export const profile = {
   legalName: "Chamudi Shehara Hennayaka",
   initials: "CH", // used in the logo mark
-  tagline: "Software Engineering Technology (AI) Co-op Student, based in Toronto",
-  missionStatement:
+  tagline: "Software Engineering Technology (AI) Co-op Student, based in Toronto · Now live on Render!",  missionStatement:
     "I build full-stack and AI-powered applications, and enjoy turning " +
     "ambiguous problems into clean, working software through thoughtful " +
     "requirements engineering and Agile collaboration.",
